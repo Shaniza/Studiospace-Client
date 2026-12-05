@@ -3,12 +3,13 @@ import { FiAperture, FiInstagram, FiYoutube } from "react-icons/fi";
 import { FaXTwitter } from "react-icons/fa6";
 
 const categories = [
-  "Photo Studios",
-  "Sound Stages",
-  "Podcast Rooms",
-  "Music Suites",
-  "Art Workshops",
+  "Photo Studio",
+  "Sound Stage",
+  "Podcast Room",
+  "Music Suite",
+  "Art Workshop",
 ];
+
 
 export default function Footer() {
   return (
