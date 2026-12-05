@@ -28,12 +28,16 @@ export default function Navbar() {
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   const handleLogout = async () => {
-    await signOut();
-    toast.success("Logged out successfully.");
-    setOpen(false);
-    router.push("/");
-    router.refresh();
-  };
+  setOpen(false);
+  await signOut({
+    fetchOptions: {
+      onSuccess: () => {
+        toast.success("Logged out successfully.");
+        window.location.href = "/";
+      },
+    },
+  });
+};
 
   return (
     <header className="sticky top-0 z-50 border-b border-base-300 bg-base-100/85 backdrop-blur">

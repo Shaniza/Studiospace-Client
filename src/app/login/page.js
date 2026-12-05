@@ -1,15 +1,31 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { FcGoogle } from "react-icons/fc";
-import { signIn } from "@/lib/auth-client";
+import { signIn, useSession } from "@/lib/auth-client";
 
 export default function LoginPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const { data: session, isPending } = useSession();
+
+  const getRedirectTo = () => {
+    const params = new URLSearchParams(window.location.search);
+    const target = params.get("redirect");
+    return target && target.startsWith("/") && !target.startsWith("//")
+      ? target
+      : "/";
+  };
+
+  // আগে থেকেই লগইন থাকলে সরাসরি গন্তব্যে পাঠাও
+  useEffect(() => {
+    if (!isPending && session?.user) {
+      router.replace(getRedirectTo());
+    }
+  }, [isPending, session, router]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -26,12 +42,12 @@ export default function LoginPage() {
       return;
     }
     toast.success("Welcome back!");
-    router.push("/");
+    router.replace(getRedirectTo());
     router.refresh();
   };
 
   const handleGoogle = async () => {
-    await signIn.social({ provider: "google", callbackURL: "/" });
+    await signIn.social({ provider: "google", callbackURL: getRedirectTo() });
   };
 
   return (
@@ -42,7 +58,7 @@ export default function LoginPage() {
           Log in to manage your studios and bookings.
         </p>
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+        <form onSubmit={handleSubmit} method="post" className="mt-6 space-y-4">
           <input name="email" type="email" required placeholder="Email" className="input input-bordered w-full" />
           <input name="password" type="password" required placeholder="Password" className="input input-bordered w-full" />
           <div className="text-right">
