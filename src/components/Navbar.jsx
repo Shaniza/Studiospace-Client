@@ -108,6 +108,7 @@ export default function Navbar() {
                 <li><Link href="/add-studio">Add New Studio</Link></li>
                 <li><Link href="/my-listings">My Studio Listings</Link></li>
                 <li><Link href="/my-bookings">My Bookings</Link></li>
+                <li><Link href="/booking-requests">Booking Requests</Link></li>
                 <li><button onClick={handleLogout} className="text-error">Logout</button></li>
               </ul>
             </div>
@@ -152,6 +153,7 @@ export default function Navbar() {
                 <Link href="/add-studio" onClick={() => setOpen(false)} className="rounded-xl px-4 py-3">Add New Studio</Link>
                 <Link href="/my-listings" onClick={() => setOpen(false)} className="rounded-xl px-4 py-3">My Studio Listings</Link>
                 <Link href="/my-bookings" onClick={() => setOpen(false)} className="rounded-xl px-4 py-3">My Bookings</Link>
+                <Link href="/booking-requests" onClick={() => setOpen(false)} className="rounded-xl px-4 py-3">Booking Requests</Link>
                 <button onClick={handleLogout} className="rounded-xl px-4 py-3 text-left text-error">Logout</button>
               </div>
             )}
